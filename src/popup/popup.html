@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCBC360 Assistant</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+      color: #202124;
+      background: #f7f8fa;
+    }
+    body {
+      box-sizing: border-box;
+      width: 310px;
+      margin: 0;
+      padding: 12px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 17px;
+    }
+    #refresh-status {
+      margin: 0 0 10px;
+      color: #5f6368;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .card {
+      margin-bottom: 8px;
+      padding: 10px;
+      border: 1px solid #e1e4e8;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .recommendation-label {
+      margin: 0 0 4px;
+      color: #5f6368;
+      font-size: 12px;
+    }
+    #balance-action {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    #action-explanation {
+      margin: 4px 0 0;
+      color: #5f6368;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    dl {
+      margin: 0;
+    }
+    .metric {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #edf0f2;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .metric:last-child {
+      border-bottom: 0;
+    }
+    dt {
+      color: #5f6368;
+    }
+    dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+    details {
+      margin: 9px 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details p {
+      margin: 7px 0 0;
+      color: #5f6368;
+    }
+    #projection-chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 8px;
+    }
+    #projection-chart text {
+      font-family: Arial, sans-serif;
+    }
+    #projection-chart[hidden] {
+      display: none;
+    }
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      margin-top: 4px;
+      color: #5f6368;
+      font-size: 11px;
+    }
+    .chart-legend[hidden] {
+      display: none;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-line {
+      width: 16px;
+      border-top: 2px solid #18733b;
+    }
+    .legend-target {
+      border-top: 2px dashed #7b838a;
+    }
+    .disclaimer {
+      margin: 8px 0;
+      color: #5f6368;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    button {
+      padding: 6px 10px;
+      border: 1px solid #aeb4bb;
+      border-radius: 5px;
+      background: #fff;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+  </style>
+</head>
+<body>
+  <h1>OCBC360 Assistant</h1>
+  <p id="refresh-status" role="status">Reading balances...</p>
+
+  <section class="card" aria-live="polite">
+    <p class="recommendation-label">Next step</p>
+    <p id="balance-action">Loading...</p>
+    <p id="action-explanation"></p>
+  </section>
+
+  <section class="card" aria-label="Balance details">
+    <dl>
+      <div class="metric">
+        <dt>Current Month Average Daily Balance</dt>
+        <dd id="current-month-balance">N/A</dd>
+      </div>
+      <div class="metric">
+        <dt>Average Daily Balance Increase vs. Last Month</dt>
+        <dd id="average-daily-increase">N/A</dd>
+      </div>
+      <div class="metric">
+        <dt>Available Balance</dt>
+        <dd id="available-balance">N/A</dd>
+      </div>
+      <div class="metric">
+        <dt>Target Current Month Average Daily Balance</dt>
+        <dd id="target-month-average">N/A</dd>
+      </div>
+      <div class="metric">
+        <dt>Average Daily Balance to maintain</dt>
+        <dd id="balance-to-maintain">N/A</dd>
+      </div>
+    </dl>
+  </section>
+
+  <details>
+    <summary>Calculation &amp; projection</summary>
+    <p id="calculation-details">Based on the balances shown on the active OCBC page.</p>
+    <p id="projection-summary"></p>
+    <svg id="projection-chart" viewBox="0 0 310 170" role="img" hidden></svg>
+    <div id="chart-legend" class="chart-legend" hidden>
+      <span class="legend-item"><span class="legend-line"></span>Projected average</span>
+      <span class="legend-item"><span class="legend-line legend-target"></span>Month target</span>
+    </div>
+  </details>
+
+  <p class="disclaimer">
+    Estimate only. Confirm in OCBC before moving funds.
+  </p>
+  <button id="refresh-button" type="button">Refresh</button>
+  <script src="popup.js"></script>
+</body>
+</html>

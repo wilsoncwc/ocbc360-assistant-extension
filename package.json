@@ -1,0 +1,20 @@
+{
+  "name": "ocbc360-assistant-extension",
+  "version": "1.0.0",
+  "description": "A Firefox extension to assist in calculating the save bonus for OCBC360 bank accounts by extracting balance information.",
+  "main": "src/background.js",
+  "scripts": {
+    "build": "echo 'Build script placeholder'",
+    "test": "echo 'Test script placeholder'"
+  },
+  "keywords": [
+    "firefox",
+    "extension",
+    "banking",
+    "OCBC360"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

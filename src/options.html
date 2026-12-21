@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCBC360 Assistant Settings</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    label { display: block; margin-top: 10px; }
+    input[type=number] { width: 80px; }
+    .target-input { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .target-input input { width: 150px; }
+    .target-input button { margin: 0; padding: 2px 7px; }
+    .hint { margin: 4px 0 0; color: #5f6368; font-size: 12px; }
+    button[type=submit] { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Settings</h2>
+  <form id="settings-form">
+    <label>
+      Average Daily Balance Increase vs. Last Month target (SGD):
+      <input type="number" id="monthly-increase" min="0" step="0.01" value="500" required>
+    </label>
+    <label for="target-monthly-balance">
+      Target Current Month Average Daily Balance (SGD, optional override):
+    </label>
+    <div class="target-input">
+      <input type="number" id="target-monthly-balance" min="0" step="0.01"
+        aria-describedby="target-mode">
+      <button id="reset-target-button" type="button" aria-label="Restore automatic target"
+        title="Restore automatic target">&#8635;</button>
+    </div>
+    <p class="hint" id="target-mode">
+      Automatic target: last month's average plus the increase target above.
+    </p>
+    <label>
+      Day Reset Time (24h, e.g. 21 for 9pm):
+      <input type="number" id="reset-hour" min="0" max="23" value="21" required>
+    </label>
+    <button type="submit">Save</button>
+    <span id="status" style="margin-left:10px;" role="status" aria-live="polite"></span>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>
